@@ -5,21 +5,16 @@ import Link from "next/link";
 import { 
   ArrowLeft, ArrowRight, Shield, Zap, Sparkles, Terminal, Check, MessageSquare, Mail, User, DollarSign
 } from "lucide-react";
+import { contactData } from "@/data/cms";
 
 export default function ContactPage() {
-  // Scope selector state
-  const servicesList = [
-    { label: "Portfolio Websites", color: "bg-neo-secondary" },
-    { label: "Business Websites", color: "bg-neo-accent text-white" },
-    { label: "SEO Optimization", color: "bg-neo-muted" },
-    { label: "Admin Dashboards", color: "bg-neo-white" },
-    { label: "CMS Development", color: "bg-neo-accent text-white" },
-    { label: "Custom Apps", color: "bg-neo-secondary" },
-    { label: "NFC Cards", color: "bg-neo-muted" }
-  ];
+  const data = contactData;
   
-  const [selectedScopes, setSelectedScopes] = useState<string[]>(["Portfolio Websites"]);
-  const [budget, setBudget] = useState(150000);
+  // Scope selector state map colors dynamically
+  const bgColors = ["bg-neo-secondary", "bg-neo-accent text-white", "bg-neo-muted", "bg-neo-white"];
+
+  const [selectedScopes, setSelectedScopes] = useState<string[]>([data.scopes[0].label]);
+  const [budget, setBudget] = useState(data.budgetDefault);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [brief, setBrief] = useState("");
@@ -29,33 +24,14 @@ export default function ContactPage() {
   const [terminalLogs, setTerminalLogs] = useState<string[]>([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Dynamic budget recommendations (Calibrated for ₹15,000 to ₹10,00,000 range)
+  // Dynamic budget recommendations
   const getBudgetTier = (val: number) => {
-    if (val < 50000) {
-      return {
-        label: "Essential Core Platform",
-        recommendation: "Recommended for boutique portfolios, rapid dynamic profiles, and simple physical NFC card bridge portals.",
-        timeline: "2-3 weeks"
-      };
-    } else if (val >= 50000 && val < 200000) {
-      return {
-        label: "Strategic Authority Craft",
-        recommendation: "Highly recommended for headless CMS integrations, organic search silos, and heavy animation weight scroll physics.",
-        timeline: "4-6 weeks"
-      };
-    } else if (val >= 200000 && val < 500000) {
-      return {
-        label: "Custom SaaS Control Engine",
-        recommendation: "Optimized for custom database structures, internal admin dash panels, and secure corporate API endpoints.",
-        timeline: "8-10 weeks"
-      };
-    } else {
-      return {
-        label: "Sovereign Enterprise Architecture",
-        recommendation: "Complete high-signature digital identities. Includes full cloud scaling systems, unified customizer, and VIP metal card access.",
-        timeline: "Custom / Priority Delivery"
-      };
+    for (const tier of data.budgetTiers) {
+      if (val <= tier.maxValue) {
+        return tier;
+      }
     }
+    return data.budgetTiers[data.budgetTiers.length - 1];
   };
 
   const currentTier = getBudgetTier(budget);
@@ -80,14 +56,14 @@ export default function ContactPage() {
     }
     
     setIsSubmitting(true);
-    setTerminalLogs(["INITIATING CRYPTOGRAPHIC HANDSHAKE...", "LOCATING UIC CRAFT CORE NODE..."]);
+    setTerminalLogs([data.submissionLogs[0], data.submissionLogs[1]]);
 
     const timers = [
-      setTimeout(() => setTerminalLogs(prev => [...prev, "RESOLVING DNS HIERARCHY... ESTABLISHED"]), 400),
+      setTimeout(() => setTerminalLogs(prev => [...prev, data.submissionLogs[2]]), 400),
       setTimeout(() => setTerminalLogs(prev => [...prev, `TRANSMITTING ENCRYPTED PACKETS (Name: ${name.split(" ")[0]}, Scopes: ${selectedScopes.length})...`]), 800),
-      setTimeout(() => setTerminalLogs(prev => [...prev, "VERIFYING PENDING CONTRACT DATA INTEGRITY..."]), 1200),
+      setTimeout(() => setTerminalLogs(prev => [...prev, data.submissionLogs[3]]), 1200),
       setTimeout(() => setTerminalLogs(prev => [...prev, `ALLOCATING SECURE BUDGET PORTAL [TIER: ${currentTier.label.toUpperCase()}]...`]), 1600),
-      setTimeout(() => setTerminalLogs(prev => [...prev, "★ COMMISSION PROTOCOL FULLY TRANSMITTED SUCCESS v1.0"]), 2000),
+      setTimeout(() => setTerminalLogs(prev => [...prev, data.submissionLogs[5]]), 2000),
       setTimeout(() => {
         setIsSubmitting(false);
         setIsSubmitted(true);
@@ -113,12 +89,12 @@ export default function ContactPage() {
         {/* Title */}
         <div className="mb-16">
           <span className="inline-block border-4 border-black bg-neo-accent px-4 py-2 font-black uppercase tracking-widest text-xs md:text-sm -rotate-2 shadow-neo-sm mb-6 text-white">
-            COMMISSION PROTOCOL ACTIVE
+            {data.badge}
           </span>
           <h1 className="text-[clamp(1.8rem,7vw,5.5rem)] font-black uppercase leading-[0.9] tracking-tighter text-black">
-            Initiate Craft<br />
+            {data.titleLine1}<br />
             <span className="text-neo-white text-stroke-2 relative inline-block rotate-1 bg-black px-3 sm:px-6 py-2 shadow-neo-md my-2 max-w-full break-words">
-              Transmission
+              {data.titleHighlight}
             </span>
           </h1>
           <p className="max-w-2xl font-bold uppercase tracking-wide text-sm md:text-base mt-6 text-black/75">
@@ -176,20 +152,21 @@ export default function ContactPage() {
                 </p>
 
                 <div className="flex flex-wrap gap-3">
-                  {servicesList.map((service, index) => {
-                    const isSelected = selectedScopes.includes(service.label);
+                  {data.scopes.map((scope, index) => {
+                    const isSelected = selectedScopes.includes(scope.label);
+                    const color = bgColors[index % bgColors.length];
                     return (
                       <button
                         type="button"
                         key={index}
-                        onClick={() => toggleScope(service.label)}
+                        onClick={() => toggleScope(scope.label)}
                         className={`border-4 border-black px-4 py-2 text-xs font-black uppercase transition-all ${
                           isSelected 
-                            ? `${service.color} translate-x-0.5 translate-y-0.5 shadow-none` 
+                            ? `${color} translate-x-0.5 translate-y-0.5 shadow-none` 
                             : "bg-neo-bg shadow-neo-sm hover:-translate-y-0.5"
                         }`}
                       >
-                        {service.label}
+                        {scope.label}
                       </button>
                     );
                   })}
@@ -211,9 +188,9 @@ export default function ContactPage() {
                   </div>
                   <input 
                     type="range" 
-                    min="15000" 
-                    max="1000000" 
-                    step="5000"
+                    min={data.budgetMin} 
+                    max={data.budgetMax} 
+                    step={data.budgetStep}
                     value={budget}
                     onChange={(e) => setBudget(Number(e.target.value))}
                     className="w-full accent-black h-2 bg-neo-bg rounded-lg cursor-pointer"

@@ -4,10 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { X, Menu } from "lucide-react";
+import { navbarData } from "@/data/cms";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const data = navbarData;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,6 +32,9 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
+  const bgColors = ["bg-neo-white", "bg-neo-secondary", "bg-neo-white", "bg-neo-muted"];
+  const rotations = ["rotate-1", "-rotate-2", "rotate-2", "-rotate-1"];
+
   return (
     <>
       <header
@@ -43,18 +49,19 @@ export default function Navbar() {
             onClick={() => setMenuOpen(false)}
             className="text-3xl font-black uppercase tracking-tighter border-4 border-black bg-neo-secondary px-3 py-1 shadow-neo-sm -rotate-2 hover:rotate-0 transition-transform duration-200 relative z-50"
           >
-            UIC
+            {data.logo}
           </Link>
           
           <nav className="hidden md:flex gap-6 text-sm font-bold uppercase tracking-widest text-black">
-            <Link href="/#work" className="border-4 border-transparent hover:border-black hover:bg-neo-accent hover:shadow-neo-sm px-3 py-2 transition-all duration-100">Work</Link>
-            <Link href="/#services" className="border-4 border-transparent hover:border-black hover:bg-neo-accent hover:shadow-neo-sm px-3 py-2 transition-all duration-100">Services</Link>
-            <Link href="/#process" className="border-4 border-transparent hover:border-black hover:bg-neo-accent hover:shadow-neo-sm px-3 py-2 transition-all duration-100">Process</Link>
-            <Link href="/about" className="border-4 border-transparent hover:border-black hover:bg-neo-accent hover:shadow-neo-sm px-3 py-2 transition-all duration-100">About</Link>
+            {data.links.map((link) => (
+              <Link key={link.url} href={link.url} className="border-4 border-transparent hover:border-black hover:bg-neo-accent hover:shadow-neo-sm px-3 py-2 transition-all duration-100">
+                {link.label}
+              </Link>
+            ))}
           </nav>
           
-          <Link href="/contact" className="hidden md:inline-block neo-btn px-6 py-3 text-sm">
-            Contact
+          <Link href={data.ctaUrl} className="hidden md:inline-block neo-btn px-6 py-3 text-sm">
+            {data.ctaLabel}
           </Link>
 
           <button 
@@ -78,40 +85,22 @@ export default function Navbar() {
       {menuOpen && (
         <div className="fixed inset-0 bg-neo-bg bg-neo-grid z-40 flex flex-col justify-center items-center p-6 border-b-8 border-black animate-in fade-in zoom-in-95 duration-200">
           <nav className="flex flex-col gap-6 w-full max-w-sm text-center">
+            {data.links.map((link, i) => (
+              <Link
+                key={link.url}
+                href={link.url}
+                onClick={() => setMenuOpen(false)}
+                className={`text-4xl font-black uppercase tracking-tighter border-4 border-black ${bgColors[i % bgColors.length]} py-3 px-6 shadow-neo-md hover:bg-neo-accent hover:-translate-y-1 transition-all duration-150 ${rotations[i % rotations.length]}`}
+              >
+                {link.label}
+              </Link>
+            ))}
             <Link 
-              href="/#work" 
-              onClick={() => setMenuOpen(false)}
-              className="text-4xl font-black uppercase tracking-tighter border-4 border-black bg-neo-white py-3 px-6 shadow-neo-md hover:bg-neo-accent hover:-translate-y-1 transition-all duration-150 rotate-1"
-            >
-              Work
-            </Link>
-            <Link 
-              href="/#services" 
-              onClick={() => setMenuOpen(false)}
-              className="text-4xl font-black uppercase tracking-tighter border-4 border-black bg-neo-secondary py-3 px-6 shadow-neo-md hover:bg-neo-accent hover:-translate-y-1 transition-all duration-150 -rotate-2"
-            >
-              Services
-            </Link>
-            <Link 
-              href="/#process" 
-              onClick={() => setMenuOpen(false)}
-              className="text-4xl font-black uppercase tracking-tighter border-4 border-black bg-neo-white py-3 px-6 shadow-neo-md hover:bg-neo-accent hover:-translate-y-1 transition-all duration-150 rotate-2"
-            >
-              Process
-            </Link>
-            <Link 
-              href="/about" 
-              onClick={() => setMenuOpen(false)}
-              className="text-4xl font-black uppercase tracking-tighter border-4 border-black bg-neo-muted py-3 px-6 shadow-neo-md hover:bg-neo-accent hover:-translate-y-1 transition-all duration-150 -rotate-1"
-            >
-              About
-            </Link>
-            <Link 
-              href="/contact" 
+              href={data.ctaUrl} 
               onClick={() => setMenuOpen(false)}
               className="text-4xl font-black uppercase tracking-tighter border-4 border-black bg-neo-accent text-white py-4 px-6 shadow-neo-md hover:-translate-y-1 transition-all duration-150 rotate-1 mt-4"
             >
-              Contact
+              {data.ctaLabel}
             </Link>
           </nav>
         </div>

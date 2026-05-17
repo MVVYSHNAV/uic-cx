@@ -5,11 +5,13 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
+import { ctaData } from "@/data/cms";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function CtaSection() {
   const container = useRef<HTMLDivElement>(null);
+  const data = ctaData;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -49,12 +51,14 @@ export default function CtaSection() {
         </div>
         
         <h2 className="text-[clamp(2.5rem,10vw,8rem)] font-black uppercase leading-[0.85] tracking-tighter mb-16 cta-text text-stroke-2">
-          Crafting Identities.<br />
-          <span className="text-black text-stroke-0 block mt-4 border-4 border-black bg-neo-white px-4 md:px-8 shadow-neo-md -rotate-1">Defining Legacies.</span>
+          {data.titleLine1}<br />
+          <span className="text-black text-stroke-0 block mt-4 border-4 border-black bg-neo-white px-4 md:px-8 shadow-neo-md -rotate-1">
+            {data.titleHighlight}
+          </span>
         </h2>
         
-        <Link href="/contact" className="cta-btn neo-btn flex items-center justify-center gap-4 text-xl md:text-3xl px-12 md:px-16 py-6 md:py-8 rotate-1">
-          Start Your Project
+        <Link href={data.ctaUrl} className="cta-btn neo-btn flex items-center justify-center gap-4 text-xl md:text-3xl px-12 md:px-16 py-6 md:py-8 rotate-1">
+          {data.ctaLabel}
           <ArrowRight className="w-8 h-8 md:w-12 md:h-12 stroke-[4px]" />
         </Link>
       </div>

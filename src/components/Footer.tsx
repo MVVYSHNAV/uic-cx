@@ -1,17 +1,20 @@
 import Link from "next/link";
 import { Star } from "lucide-react";
+import { footerData } from "@/data/cms";
 
 export default function Footer() {
+  const data = footerData;
+
   return (
     <footer className="bg-neo-bg pt-24 pb-12 px-4 md:px-8 relative z-10 bg-neo-grid border-t-8 border-black">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-16 mb-24">
         <div className="col-span-1 md:col-span-2">
           <h2 className="text-[clamp(4rem,10vw,6rem)] md:text-8xl font-black uppercase tracking-tighter mb-8 border-4 border-black bg-neo-accent px-4 py-2 w-fit shadow-neo-sm -rotate-2">
-            UIC<Star className="inline-block ml-2 w-12 h-12 fill-black" />
+            {data.logo}<Star className="inline-block ml-2 w-12 h-12 fill-black" />
           </h2>
           <div className="border-4 border-black bg-neo-white p-6 shadow-neo-sm rotate-1 max-w-sm">
             <p className="font-bold uppercase tracking-widest text-sm leading-relaxed text-black">
-              A digital identity architecture craft. Strategy, motion, and engineering for modern brands.
+              {data.description}
             </p>
           </div>
         </div>
@@ -19,21 +22,25 @@ export default function Footer() {
         <div>
           <h4 className="font-black uppercase tracking-widest text-xl mb-6 border-b-4 border-black pb-4">Social</h4>
           <ul className="flex flex-col gap-4 font-bold uppercase text-sm tracking-widest">
-            <li><Link href="#" className="hover:bg-neo-accent hover:border-black hover:px-2 border-4 border-transparent transition-all">Instagram</Link></li>
-            <li><Link href="#" className="hover:bg-neo-accent hover:border-black hover:px-2 border-4 border-transparent transition-all">Twitter</Link></li>
-            <li><Link href="#" className="hover:bg-neo-accent hover:border-black hover:px-2 border-4 border-transparent transition-all">LinkedIn</Link></li>
-            <li><Link href="#" className="hover:bg-neo-accent hover:border-black hover:px-2 border-4 border-transparent transition-all">Awwwards</Link></li>
+            {data.socialLinks.map((link, idx) => (
+              <li key={idx}>
+                <Link href={link.url} className="hover:bg-neo-accent hover:border-black hover:px-2 border-4 border-transparent transition-all">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
         
         <div>
           <h4 className="font-black uppercase tracking-widest text-xl mb-6 border-b-4 border-black pb-4">Office</h4>
           <ul className="flex flex-col gap-4 font-bold uppercase text-sm tracking-widest">
-            <li>Digital Native</li>
-            <li>Global Reach</li>
+            {data.officeLines.map((line, idx) => (
+              <li key={idx}>{line}</li>
+            ))}
             <li className="mt-4">
-              <Link href="mailto:hello@uic.craft" className="neo-btn-secondary px-4 py-2 text-xs md:text-sm inline-block">
-                HELLO@UIC.CRAFT
+              <Link href={`mailto:${data.email}`} className="neo-btn-secondary px-4 py-2 text-xs md:text-sm inline-block">
+                {data.email.toUpperCase()}
               </Link>
             </li>
           </ul>

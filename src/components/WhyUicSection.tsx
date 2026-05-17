@@ -4,11 +4,13 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Star } from "lucide-react";
+import { whyUicData } from "@/data/cms";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function WhyUicSection() {
   const container = useRef<HTMLDivElement>(null);
+  const data = whyUicData;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -37,8 +39,8 @@ export default function WhyUicSection() {
           </div>
           <div className="border-4 border-black bg-neo-white p-8 md:p-12 shadow-neo-lg rotate-1 relative z-10">
             <h2 className="text-[clamp(2.5rem,8vw,5rem)] font-black uppercase leading-none tracking-tighter text-black">
-              A Digital Identity<br />
-              Architecture Craft.
+              {data.titleLine1}<br />
+              {data.titleLine2}
             </h2>
           </div>
         </div>
@@ -51,16 +53,19 @@ export default function WhyUicSection() {
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 why-block">
-            <div className="border-4 border-black bg-neo-white p-6 shadow-neo-sm hover:-translate-y-2 hover:shadow-neo-md transition-all">
-              <span className="block text-neo-accent text-stroke-2 font-black text-6xl mb-4">01</span>
-              <h4 className="font-black uppercase tracking-widest text-lg mb-2 border-b-4 border-black pb-2">Strategy First</h4>
-              <p className="font-bold uppercase tracking-widest text-sm leading-loose">Deep brand understanding before any visual execution.</p>
-            </div>
-            <div className="border-4 border-black bg-neo-white p-6 shadow-neo-sm hover:-translate-y-2 hover:shadow-neo-md transition-all mt-0 sm:mt-12">
-              <span className="block text-neo-accent text-stroke-2 font-black text-6xl mb-4">02</span>
-              <h4 className="font-black uppercase tracking-widest text-lg mb-2 border-b-4 border-black pb-2">Engineering</h4>
-              <p className="font-bold uppercase tracking-widest text-sm leading-loose">Performance-focused architecture for seamless scaling.</p>
-            </div>
+            {data.stats.map((stat, i) => (
+              <div key={i} className={`border-4 border-black bg-neo-white p-6 shadow-neo-sm hover:-translate-y-2 hover:shadow-neo-md transition-all ${i % 2 !== 0 ? "mt-0 sm:mt-12" : ""}`}>
+                <span className="block text-neo-accent text-stroke-2 font-black text-6xl mb-4">
+                  {(i + 1).toString().padStart(2, "0")}
+                </span>
+                <h4 className="font-black uppercase tracking-widest text-lg mb-2 border-b-4 border-black pb-2">
+                  {stat.value}
+                </h4>
+                <p className="font-bold uppercase tracking-widest text-sm leading-loose">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

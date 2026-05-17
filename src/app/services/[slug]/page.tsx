@@ -7,44 +7,23 @@ import {
   ArrowLeft, ArrowRight, Shield, Zap, Sparkles, Smartphone, Eye, 
   Settings, Code, Database, TrendingUp, Terminal, Sliders, Plus, Layout, Server, Gauge, Globe
 } from "lucide-react";
+import { servicesData, nfcData } from "@/data/cms";
 
-// Types
-type ServiceSlug = 
-  | "portfolio-websites"
-  | "business-websites"
-  | "seo-optimization"
-  | "admin-dashboard-systems"
-  | "cms-development"
-  | "custom-web-applications"
-  | "nfc-business-cards";
-
-interface ServiceData {
-  title: string;
-  displayTitle: string;
-  subtitle: string;
-  color: string;
-  badgeBg: string;
-  desc: string;
-  features: { icon: any; title: string; desc: string }[];
-}
+// Icon resolver map for dynamic specifications rendering
+const iconMap: Record<string, any> = {
+  Layout, Sparkles, Smartphone, Zap, Shield, Globe, Gauge, TrendingUp, 
+  Terminal, Database, Sliders, Plus, Server, Eye, ArrowLeft, ArrowRight, Settings
+};
 
 export default function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  // Resolve params promise in Next.js 15+ App Router
+  // Resolve params promise in Next.js App Router
   const resolvedParams = use(params);
-  const slug = resolvedParams.slug as ServiceSlug;
+  const slug = resolvedParams.slug;
 
-  // Valid service validation
-  const validSlugs: ServiceSlug[] = [
-    "portfolio-websites",
-    "business-websites",
-    "seo-optimization",
-    "admin-dashboard-systems",
-    "cms-development",
-    "custom-web-applications",
-    "nfc-business-cards"
-  ];
+  // Find dynamic service details from CMS layer
+  const details = servicesData.find(s => s.slug === slug);
 
-  if (!validSlugs.includes(slug)) {
+  if (!details) {
     notFound();
   }
 
@@ -64,9 +43,9 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
   // Slugs: custom-web-applications
   const [activeNodes, setActiveNodes] = useState<string[]>(["Next.js Core"]);
   // Slugs: nfc-business-cards
-  const [cardColor, setCardColor] = useState<"black" | "silver" | "purple">("black");
-  const [userName, setUserName] = useState("ALEXANDER VANE");
-  const [userTitle, setUserTitle] = useState("CHIEF DESIGN ARCHITECT");
+  const [cardColor, setCardColor] = useState<string>(nfcData.defaultColor);
+  const [userName, setUserName] = useState(nfcData.defaultName);
+  const [userTitle, setUserTitle] = useState(nfcData.defaultTitle);
   const [isFlipped, setIsFlipped] = useState(false);
 
   // --- Run Simulated Lighthouse Diagnostic ---
@@ -85,127 +64,8 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
     return () => timers.forEach(clearTimeout);
   }, [lighthouseRun]);
 
-  // --- Dynamic Data Dictionary for Slugs ---
-  const serviceDetails: Record<ServiceSlug, ServiceData> = {
-    "portfolio-websites": {
-      title: "Portfolio Websites",
-      displayTitle: "Cinematic Digital Archives",
-      subtitle: "Bespoke high-end portfolios for curators, creators, luxury studios, and architectural artists.",
-      color: "bg-neo-secondary",
-      badgeBg: "bg-neo-accent",
-      desc: "We build immersive archives that present your work as luxury assets. Strict typography hierarchy meets GSAP weighted physics to ensure every pixel feels curated.",
-      features: [
-        { icon: Layout, title: "Weighted Smooth Scroll", desc: "Weighted inertia physics for editorial-grade navigation." },
-        { icon: Sparkles, title: "Cinematic Grid Stacking", desc: "Dynamic structural spacing designed around archival principles." },
-        { icon: Smartphone, title: "Mobile Fluidity Core", desc: "Zero horizontal viewport overflow on screens as narrow as 320px." }
-      ]
-    },
-    "business-websites": {
-      title: "Business Websites",
-      displayTitle: "Strategic Core Terminals",
-      subtitle: "High-performance assets designed to project authority and convert high-intent volume.",
-      color: "bg-neo-accent",
-      badgeBg: "bg-neo-secondary",
-      desc: "Our strategic business designs ditch SaaS template layouts in favor of raw, editorial brutalism. Engineered on Next.js Static Delivery for extreme speed.",
-      features: [
-        { icon: Zap, title: "Static Delivery", desc: "Under 50ms time-to-interactive for search engine optimization dominance." },
-        { icon: Shield, title: "Bespoke Branding Integrity", desc: "No generic templates; tailored visual systems that lock in attention." },
-        { icon: Globe, title: "Infinite Growth Ready", desc: "Built with decoupled headless architecture for dynamic scaling." }
-      ]
-    },
-    "seo-optimization": {
-      title: "SEO Optimization",
-      displayTitle: "Crawl Engine Overlord",
-      subtitle: "Strategic structural search architecture engineered to dominate high-intent organic traffic.",
-      color: "bg-neo-muted",
-      badgeBg: "bg-neo-accent",
-      desc: "SEO is code structure, semantic HTML, and lightning page speed. We audit, rewrite, and align your entire DOM architecture with current crawl engine signals.",
-      features: [
-        { icon: Gauge, title: "Semantic HTML Domination", desc: "Precise DOM outlines, rich JSON-LD schema graphs, and optimized semantic structure." },
-        { icon: Zap, title: "Crawl Budget Optimization", desc: "Extremely clean Next.js file routing and lightweight code payloads." },
-        { icon: TrendingUp, title: "Domain Authority Scaling", desc: "Bespoke strategic context alignment to maximize organic conversion value." }
-      ]
-    },
-    "admin-dashboard-systems": {
-      title: "Admin Dashboard Systems",
-      displayTitle: "Sovereign Control Panels",
-      subtitle: "Custom data orchestration panels built to manage telemetry, logistics, and company intelligence.",
-      color: "bg-neo-white",
-      badgeBg: "bg-neo-secondary",
-      desc: "Ditch generic admin templates. We craft high-speed, modern internal dashboards with modular widgets, dynamic widgets, and sub-millisecond database queries.",
-      features: [
-        { icon: Terminal, title: "Real-time Telemetry Streams", desc: "Sub-second dashboard visual updates using advanced WebSocket systems." },
-        { icon: Database, title: "Lightweight Data Tables", desc: "Fast column filters, CSV pipelines, and optimized state queries." },
-        { icon: Shield, title: "Cryptographic Authorization", desc: "Fine-grained role authorization engineered with Next.js middleware guards." }
-      ]
-    },
-    "cms-development": {
-      title: "CMS Development",
-      displayTitle: "Headless Content Studios",
-      subtitle: "Custom-configured content platforms decoupled from your frontend for rapid, modular editing.",
-      color: "bg-neo-accent",
-      badgeBg: "bg-neo-muted",
-      desc: "Engineered around Next.js Incremental Static Regeneration (ISR). Write content, click publish, and see the static page update globally in under 200 milliseconds.",
-      features: [
-        { icon: Sliders, title: "Bespoke Editor UI", desc: "Tailored to your specific content fields, eliminating bloated standard panels." },
-        { icon: Code, title: "Headless API Architecture", desc: "Clean GraphQL/Rest endpoints decoupled from the presentation layer." },
-        { icon: Plus, title: "Dynamic Block Systems", desc: "Assemble new landing pages modularly using predefined design tokens." }
-      ]
-    },
-    "custom-web-applications": {
-      title: "Custom Web Applications",
-      displayTitle: "Bespoke Software Engines",
-      subtitle: "Complex, custom-crafted applications and SaaS software built from scratch without compromise.",
-      color: "bg-neo-secondary",
-      badgeBg: "bg-neo-accent",
-      desc: "For digital ecosystems that exceed standard frameworks. We design robust database systems, real-time webhooks, telemetry, and scalable serverless APIs.",
-      features: [
-        { icon: Server, title: "Serverless Scale Orchestration", desc: "Auto-scalable infrastructure designed for sudden traffic spikes." },
-        { icon: Database, title: "Optimized Database Architecture", desc: "Highly structured schema design ensuring fast index lookups." },
-        { icon: Shield, title: "Advanced Security Tokenization", desc: "Strict API protection layers preventing standard injection risks." }
-      ]
-    },
-    "nfc-business-cards": {
-      title: "NFC Business Cards",
-      displayTitle: "Bespoke Physical Identity",
-      subtitle: "Brushed metal physical identity cards engineered to transmit your digital portal instantly.",
-      color: "bg-neo-muted",
-      badgeBg: "bg-neo-accent",
-      desc: "The absolute bridge between high-end physical assets and modern digital speed. An elite anodized metallic card that flashes your contact, portfolio, and branding instantly.",
-      features: [
-        { icon: Smartphone, title: "High-Frequency Transmit", desc: "Premium NTAG213 core microchip operating at 13.56 MHz." },
-        { icon: Shield, title: "Secure Cryptographic Core", desc: "Integrated AES-128 secure token protection parameters." },
-        { icon: Zap, title: "Cloud Reprogramming", desc: "Instantly adjust destination URLs at any time in under 5 seconds." }
-      ]
-    }
-  };
-
-  const details = serviceDetails[slug];
-
-  // --- NFC Card Colors Helper ---
-  const nfcColors = {
-    black: {
-      bg: "bg-[#121212]",
-      text: "text-[#FFFDF5]",
-      label: "Matte Void Black",
-      badgeBg: "bg-neo-accent",
-      desc: "Brushed stainless steel with laser-etched precision detailing.",
-    },
-    silver: {
-      bg: "bg-[#E5E7EB]",
-      text: "text-black",
-      label: "Brushed Chrome",
-      badgeBg: "bg-neo-secondary",
-      desc: "Pure raw-finish aluminum card showcasing raw mechanical beauty.",
-    },
-    purple: {
-      bg: "bg-neo-muted",
-      text: "text-black",
-      label: "Neon Cyber Violet",
-      badgeBg: "bg-neo-accent",
-      desc: "Anodized purple titanium core engineered for high visual signature impact.",
-    },
-  };
+  // Find card color spec dynamically
+  const cardColorSpec = nfcData.colors.find(c => c.key === cardColor) || nfcData.colors[0];
 
   return (
     <div className="bg-neo-bg bg-neo-grid min-h-screen pt-28 pb-24 px-4 md:px-8 border-b-8 border-black">
@@ -221,7 +81,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
 
         {/* Hero Title */}
         <div className="mb-16">
-          <span className={`inline-block border-4 border-black ${details.badgeBg} px-4 py-2 font-black uppercase tracking-widest text-xs md:text-sm -rotate-2 shadow-neo-sm mb-6`}>
+          <span className={`inline-block border-4 border-black ${details.badgeBg} px-4 py-2 font-black uppercase tracking-widest text-xs md:text-sm -rotate-2 shadow-neo-sm mb-6 text-white`}>
             {details.title}
           </span>
           <h1 className="text-[clamp(2.3rem,8vw,7rem)] font-black uppercase leading-[0.85] tracking-tighter text-black">
@@ -597,7 +457,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
                   >
                     
                     {/* FRONT OF CARD */}
-                    <div className={`absolute inset-0 backface-hidden rounded-2xl border-8 border-black p-6 md:p-8 flex flex-col justify-between shadow-neo-lg select-none ${nfcColors[cardColor].bg} ${nfcColors[cardColor].text}`}>
+                    <div className={`absolute inset-0 backface-hidden rounded-2xl border-8 border-black p-6 md:p-8 flex flex-col justify-between shadow-neo-lg select-none ${cardColorSpec.bg} ${cardColorSpec.text}`}>
                       <div className="flex justify-between items-start">
                         <div className="font-black text-2xl md:text-3xl tracking-tighter uppercase">
                           UIC
@@ -629,7 +489,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
                     </div>
 
                     {/* BACK OF CARD */}
-                    <div className={`absolute inset-0 backface-hidden rotate-y-180 rounded-2xl border-8 border-black p-6 md:p-8 flex flex-col justify-between shadow-neo-lg select-none ${nfcColors[cardColor].bg} ${nfcColors[cardColor].text}`}>
+                    <div className={`absolute inset-0 backface-hidden rotate-y-180 rounded-2xl border-8 border-black p-6 md:p-8 flex flex-col justify-between shadow-neo-lg select-none ${cardColorSpec.bg} ${cardColorSpec.text}`}>
                       <div className="flex justify-between items-start">
                         <div className="font-bold text-[9px] tracking-widest opacity-60">
                           TAP ANY PHONE TO TRANSMIT
@@ -656,7 +516,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
                   </div>
 
                   {/* Float Hint */}
-                  <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-neo-white border-2 border-black px-3 py-1 font-bold text-xs uppercase shadow-neo-sm rotate-1 animate-bounce mt-4">
+                  <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-neo-white border-2 border-black px-3 py-1 font-bold text-xs uppercase shadow-neo-sm rotate-1 animate-bounce mt-4 text-black">
                     <Sparkles className="w-4 h-4 text-neo-secondary fill-black shrink-0" />
                     Click Card to Flip
                   </div>
@@ -671,24 +531,24 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
 
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-widest mb-2">ENGRAVED NAME</label>
+                      <label className="block text-xs font-bold uppercase tracking-widest mb-2 text-black">ENGRAVED NAME</label>
                       <input 
                         type="text" 
                         value={userName} 
                         onChange={(e) => setUserName(e.target.value.toUpperCase())}
                         maxLength={24}
-                        className="w-full border-4 border-black p-3 font-bold uppercase bg-neo-bg focus:bg-neo-white outline-none focus:translate-x-1 focus:translate-y-1 focus:shadow-none transition-all shadow-neo-sm"
+                        className="w-full border-4 border-black p-3 font-bold uppercase bg-neo-bg focus:bg-neo-white outline-none focus:translate-x-1 focus:translate-y-1 focus:shadow-none transition-all shadow-neo-sm text-black"
                         placeholder="ENTER FULL NAME"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-widest mb-2">CORPORATE DESIGNATION</label>
+                      <label className="block text-xs font-bold uppercase tracking-widest mb-2 text-black">CORPORATE DESIGNATION</label>
                       <input 
                         type="text" 
                         value={userTitle} 
                         onChange={(e) => setUserTitle(e.target.value.toUpperCase())}
                         maxLength={28}
-                        className="w-full border-4 border-black p-3 font-bold uppercase bg-neo-bg focus:bg-neo-white outline-none focus:translate-x-1 focus:translate-y-1 focus:shadow-none transition-all shadow-neo-sm"
+                        className="w-full border-4 border-black p-3 font-bold uppercase bg-neo-bg focus:bg-neo-white outline-none focus:translate-x-1 focus:translate-y-1 focus:shadow-none transition-all shadow-neo-sm text-black"
                         placeholder="ENTER DESIGNATION"
                       />
                     </div>
@@ -709,28 +569,28 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
                   1. Select Core Materials
                 </h3>
                 <p className="text-sm font-bold uppercase opacity-75 mb-6">
-                  {nfcColors[cardColor].desc}
+                  {cardColorSpec.desc}
                 </p>
 
                 <div className="flex flex-col gap-3">
-                  {(Object.keys(nfcColors) as Array<keyof typeof nfcColors>).map((key) => (
+                  {nfcData.colors.map((colorSpec) => (
                     <button
-                      key={key}
-                      onClick={() => setCardColor(key)}
+                      key={colorSpec.key}
+                      onClick={() => setCardColor(colorSpec.key)}
                       className={`w-full flex items-center justify-between border-4 border-black p-4 font-black uppercase transition-all ${
-                        cardColor === key 
-                          ? `${nfcColors[key].badgeBg} translate-x-1 translate-y-1 shadow-none` 
-                          : "bg-neo-bg hover:-translate-y-0.5 shadow-neo-sm active:translate-x-[2px] active:translate-y-[2px]"
+                        cardColor === colorSpec.key 
+                          ? `${colorSpec.badgeBg} text-black translate-x-1 translate-y-1 shadow-none` 
+                          : "bg-neo-bg text-black hover:-translate-y-0.5 shadow-neo-sm active:translate-x-[2px] active:translate-y-[2px]"
                       }`}
                     >
-                      <span>{nfcColors[key].label}</span>
-                      <span className={`w-6 h-6 border-2 border-black rounded-full ${nfcColors[key].bg}`} />
+                      <span>{colorSpec.label}</span>
+                      <span className={`w-6 h-6 border-2 border-black rounded-full ${colorSpec.bg}`} />
                     </button>
                   ))}
                 </div>
               </div>
             ) : (
-              <div className="neo-card p-6 md:p-8 bg-neo-white rotate-1">
+              <div className="neo-card p-6 md:p-8 bg-neo-white rotate-1 text-black">
                 <h3 className="text-lg md:text-xl font-black uppercase tracking-widest mb-4">
                   Craft Principles
                 </h3>
@@ -745,14 +605,14 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
             )}
 
             {/* General Specs Table */}
-            <div className="neo-card p-6 md:p-8 bg-neo-secondary -rotate-1">
+            <div className="neo-card p-6 md:p-8 bg-neo-secondary -rotate-1 text-black">
               <h3 className="text-lg md:text-xl font-black uppercase tracking-widest mb-6">
                 Technical Specifications
               </h3>
 
               <div className="space-y-6">
                 {details.features.map((feature, idx) => {
-                  const Icon = feature.icon;
+                  const Icon = iconMap[feature.icon] || Code;
                   return (
                     <div key={idx} className="flex items-start gap-4 border-b-2 border-black pb-4 last:border-b-0 last:pb-0">
                       <div className="border-2 border-black bg-neo-white p-2 shadow-neo-sm rotate-2">
