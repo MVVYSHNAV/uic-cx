@@ -177,6 +177,39 @@ export default function Navbar() {
             >
               {data.ctaLabel}
             </Link>
+
+            {/* Design System Switch Divider & Toggle Button */}
+            {isLuxury ? (
+              <>
+                <div className="w-16 h-[1px] bg-[#1A1A1A]/10 mx-auto my-4" />
+                <button
+                  onClick={() => {
+                    toggleDesign();
+                    setMenuOpen(false);
+                  }}
+                  className="flex items-center justify-center gap-2.5 mx-auto px-6 py-3 border border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F9F8F6] text-[#1A1A1A] text-[10px] tracking-[0.2em] font-sans transition-all duration-500 uppercase cursor-pointer"
+                  title="Switch to Brutalist Mode"
+                >
+                  <Compass className="w-3.5 h-3.5 animate-pulse" />
+                  <span>Brutalist Mode</span>
+                </button>
+              </>
+            ) : (
+              <>
+                <div className="w-20 h-1 bg-black mx-auto my-4" />
+                <button
+                  onClick={() => {
+                    toggleDesign();
+                    setMenuOpen(false);
+                  }}
+                  className="flex items-center justify-center gap-2 mx-auto px-6 py-3.5 border-4 border-black bg-neo-secondary text-black shadow-[4px_4px_0px_0px_#000] text-xs font-black uppercase tracking-wider hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[5px_5px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-100 cursor-pointer -rotate-1"
+                  title="Switch to Luxury Mode"
+                >
+                  <Sparkles className="w-4 h-4 stroke-[3px]" />
+                  <span>Luxury Mode</span>
+                </button>
+              </>
+            )}
           </nav>
         </div>
       )}
