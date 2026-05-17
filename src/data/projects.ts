@@ -3,7 +3,7 @@ import type { ProjectItem } from "@/types";
 export const projectsData: ProjectItem[] = [
   {
     title: "Ankith Madhav",
-    category: "Cinematic Actor Portfolio",
+    category: "Actor & Filmmaker Portfolio",
     image: "/project_ankith.png",
     color: "bg-neo-muted",
     href: "https://www.ankithmadhav.com/",
@@ -11,7 +11,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     title: "Aura Systems",
-    category: "Identity & Engineering",
+    category: "Headless Commerce Terminal",
     image: "/project_one.png",
     color: "bg-neo-secondary",
     href: "#",
@@ -19,15 +19,15 @@ export const projectsData: ProjectItem[] = [
   },
   {
     title: "Nexus Labs",
-    category: "Motion Experience",
+    category: "Sovereign Design Core",
     image: "/project_two.png",
     color: "bg-neo-accent",
     href: "#",
     isLive: false,
   },
   {
-    title: "Void Digital",
-    category: "Brand Strategy",
+    title: "Void Studio",
+    category: "Archival Luxury Hub",
     image: "/project_one.png",
     color: "bg-neo-muted",
     href: "#",

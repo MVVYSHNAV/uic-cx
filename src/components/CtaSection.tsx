@@ -50,12 +50,16 @@ export default function CtaSection() {
           <span className="font-black uppercase tracking-widest text-lg">Ready?</span>
         </div>
         
-        <h2 className="text-[clamp(2.5rem,10vw,8rem)] font-black uppercase leading-[0.85] tracking-tighter mb-16 cta-text text-stroke-2">
+        <h2 className="text-[clamp(2.5rem,10vw,8rem)] font-black uppercase leading-[0.85] tracking-tighter mb-8 cta-text text-stroke-2">
           {data.titleLine1}<br />
           <span className="text-black text-stroke-0 block mt-4 border-4 border-black bg-neo-white px-4 md:px-8 shadow-neo-md -rotate-1">
             {data.titleHighlight}
           </span>
         </h2>
+
+        <p className="font-bold uppercase tracking-widest text-sm md:text-base text-black max-w-xl mb-12 border-4 border-black bg-neo-white p-4 shadow-neo-sm -rotate-1 cta-text">
+          {data.subtitle}
+        </p>
         
         <Link href={data.ctaUrl} className="cta-btn neo-btn flex items-center justify-center gap-4 text-xl md:text-3xl px-12 md:px-16 py-6 md:py-8 rotate-1">
           {data.ctaLabel}
