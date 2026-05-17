@@ -84,11 +84,11 @@ export default function Navbar() {
           </nav>
           
           <div className="flex items-center gap-3">
-            {/* Design System Toggle Button */}
+            {/* Design System Toggle Button (Desktop Only) */}
             {isLuxury ? (
               <button
                 onClick={toggleDesign}
-                className="flex items-center justify-center w-9 h-9 border border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F9F8F6] text-[#1A1A1A] transition-all duration-500 uppercase cursor-pointer shrink-0"
+                className="hidden md:flex items-center justify-center w-9 h-9 border border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F9F8F6] text-[#1A1A1A] transition-all duration-500 uppercase cursor-pointer shrink-0"
                 title="Switch to Brutalist Mode"
               >
                 <Compass className="w-4 h-4 animate-pulse" />
@@ -96,7 +96,7 @@ export default function Navbar() {
             ) : (
               <button
                 onClick={toggleDesign}
-                className="flex items-center justify-center w-10 h-10 border-4 border-black bg-neo-secondary text-black shadow-[2px_2px_0px_0px_#000] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[4px_4px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-100 cursor-pointer -rotate-1 shrink-0"
+                className="hidden md:flex items-center justify-center w-10 h-10 border-4 border-black bg-neo-secondary text-black shadow-[2px_2px_0px_0px_#000] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[4px_4px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-100 cursor-pointer -rotate-1 shrink-0"
                 title="Switch to Luxury Mode"
               >
                 <Sparkles className="w-4.5 h-4.5 stroke-[3px]" />
@@ -144,22 +144,44 @@ export default function Navbar() {
       {/* Mobile Menu Drawer Overlay */}
       {menuOpen && (
         <div className={cn(
-          "fixed inset-0 z-40 flex flex-col justify-center items-center p-6 animate-in fade-in duration-300",
+          "fixed inset-0 z-50 flex flex-col justify-between p-6 animate-in fade-in slide-in-from-top-4 duration-300",
           isLuxury 
-            ? "bg-[#F9F8F6] border-b border-[#1A1A1A]/10"
-            : "bg-neo-bg bg-neo-grid border-b-8 border-black"
+            ? "bg-[#F9F8F6]/98 backdrop-blur-xl"
+            : "bg-neo-bg/98 backdrop-blur-xl bg-neo-grid"
         )}>
-          <nav className="flex flex-col gap-6 w-full max-w-sm text-center">
-            {data.links.map((link, i) => (
+          {/* Header replica inside drawer for visual alignment */}
+          <div className="flex items-center justify-between w-full">
+            <span className={cn(
+              "font-serif tracking-[0.25em] text-sm uppercase transition-colors select-none",
+              isLuxury ? "text-[#1A1A1A] italic" : "font-black text-black"
+            )}>
+              {isLuxury ? "uic." : "UIC_STUDIO"}
+            </span>
+            <button 
+              onClick={() => setMenuOpen(false)}
+              className={cn(
+                "flex items-center gap-1.5 cursor-pointer z-50",
+                isLuxury
+                  ? "text-[10px] tracking-[0.25em] uppercase text-black hover:text-[#D4AF37] transition-colors duration-500 font-sans"
+                  : "neo-btn px-4 py-2 text-xs"
+              )}
+            >
+              Close <X className="w-4 h-4 stroke-[1.5px]" />
+            </button>
+          </div>
+
+          {/* Centered navigation items list */}
+          <nav className="flex flex-col gap-6 w-full max-w-sm mx-auto text-center justify-center my-auto">
+            {data.links.map((link) => (
               <Link
                 key={link.url}
                 href={link.url}
                 onClick={() => setMenuOpen(false)}
                 className={cn(
-                  "transition-all",
+                  "transition-all duration-300 uppercase tracking-widest block py-1.5",
                   isLuxury
-                    ? "text-2xl font-serif font-light tracking-[0.2em] text-[#1A1A1A] hover:text-[#D4AF37] py-2 duration-500"
-                    : `text-4xl font-black uppercase tracking-tighter border-4 border-black ${bgColors[i % bgColors.length]} py-3 px-6 shadow-neo-md hover:bg-neo-accent hover:-translate-y-1 duration-150 ${rotations[i % rotations.length]}`
+                    ? "text-3xl font-serif font-light text-[#1A1A1A] hover:text-[#D4AF37] hover:scale-105"
+                    : "text-4xl font-black text-black hover:text-neo-accent hover:-translate-y-0.5"
                 )}
               >
                 {link.label}
@@ -169,48 +191,56 @@ export default function Navbar() {
               href={data.ctaUrl} 
               onClick={() => setMenuOpen(false)}
               className={cn(
-                "transition-all",
+                "transition-all w-full max-w-[280px] mx-auto block mt-4 font-sans tracking-[0.2em]",
                 isLuxury
-                  ? "border border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F9F8F6] py-3.5 px-6 text-xs tracking-[0.25em] font-sans duration-500 uppercase mt-4"
-                  : "text-4xl font-black uppercase tracking-tighter border-4 border-black bg-neo-accent text-white py-4 px-6 shadow-neo-md hover:-translate-y-1 duration-150 rotate-1 mt-4"
+                  ? "border border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F9F8F6] py-3.5 text-[10px] uppercase duration-500 text-black"
+                  : "border-4 border-black bg-neo-accent text-white font-black text-xs py-3.5 shadow-neo-sm hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-neo-md duration-150 uppercase"
               )}
             >
               {data.ctaLabel}
             </Link>
+          </nav>
 
-            {/* Design System Switch Divider & Toggle Button */}
-            {isLuxury ? (
-              <>
-                <div className="w-16 h-[1px] bg-[#1A1A1A]/10 mx-auto my-4" />
+          {/* Footer content with divider & minimal dynamic toggle */}
+          <div className="w-full flex flex-col items-center justify-center gap-6 mt-auto">
+            <div className={cn(
+              "w-12 h-[1px]",
+              isLuxury ? "bg-[#1A1A1A]/10" : "bg-black/20"
+            )} />
+            
+            <div className="flex flex-col items-center gap-4">
+              {isLuxury ? (
                 <button
                   onClick={() => {
                     toggleDesign();
                     setMenuOpen(false);
                   }}
-                  className="flex items-center justify-center gap-2.5 mx-auto px-6 py-3 border border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F9F8F6] text-[#1A1A1A] text-[10px] tracking-[0.2em] font-sans transition-all duration-500 uppercase cursor-pointer"
+                  className="flex items-center justify-center w-10 h-10 border border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F9F8F6] text-[#1A1A1A] transition-all duration-500 uppercase cursor-pointer mx-auto shrink-0"
                   title="Switch to Brutalist Mode"
                 >
-                  <Compass className="w-3.5 h-3.5 animate-pulse" />
-                  <span>Brutalist Mode</span>
+                  <Compass className="w-4.5 h-4.5 animate-pulse" />
                 </button>
-              </>
-            ) : (
-              <>
-                <div className="w-20 h-1 bg-black mx-auto my-4" />
+              ) : (
                 <button
                   onClick={() => {
                     toggleDesign();
                     setMenuOpen(false);
                   }}
-                  className="flex items-center justify-center gap-2 mx-auto px-6 py-3.5 border-4 border-black bg-neo-secondary text-black shadow-[4px_4px_0px_0px_#000] text-xs font-black uppercase tracking-wider hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[5px_5px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-100 cursor-pointer -rotate-1"
+                  className="flex items-center justify-center w-11 h-11 border-4 border-black bg-neo-secondary text-black shadow-[2px_2px_0px_0px_#000] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[4px_4px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-100 cursor-pointer -rotate-1 mx-auto shrink-0"
                   title="Switch to Luxury Mode"
                 >
-                  <Sparkles className="w-4 h-4 stroke-[3px]" />
-                  <span>Luxury Mode</span>
+                  <Sparkles className="w-5 h-5 stroke-[3px]" />
                 </button>
-              </>
-            )}
-          </nav>
+              )}
+
+              <span className={cn(
+                "text-[8px] uppercase tracking-[0.25em] select-none",
+                isLuxury ? "font-serif text-[#6C6863]/50 italic" : "font-sans font-bold text-black/40"
+              )}>
+                {isLuxury ? "© 2026 UIC — tokyo / milan" : "ESTABLISHED 2026 // NO PRESETS"}
+              </span>
+            </div>
+          </div>
         </div>
       )}
     </>

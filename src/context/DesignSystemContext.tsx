@@ -13,7 +13,7 @@ interface DesignSystemContextType {
 const DesignSystemContext = createContext<DesignSystemContextType | undefined>(undefined);
 
 export function DesignSystemProvider({ children }: { children: React.ReactNode }) {
-  const [design, setDesignState] = useState<DesignMode>("brutalist");
+  const [design, setDesignState] = useState<DesignMode>("luxury");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -24,7 +24,8 @@ export function DesignSystemProvider({ children }: { children: React.ReactNode }
       document.documentElement.classList.add(saved === "luxury" ? "luxury-mode" : "brutalist-mode");
       document.documentElement.classList.remove(saved === "luxury" ? "brutalist-mode" : "luxury-mode");
     } else {
-      document.documentElement.classList.add("brutalist-mode");
+      document.documentElement.classList.add("luxury-mode");
+      document.documentElement.classList.remove("brutalist-mode");
     }
     setMounted(true);
   }, []);

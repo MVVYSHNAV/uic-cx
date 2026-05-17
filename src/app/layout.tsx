@@ -36,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${playfairDisplay.variable} ${inter.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${spaceGrotesk.variable} ${playfairDisplay.variable} ${inter.variable} h-full antialiased luxury-mode`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col bg-neo-bg text-neo-fg">
         <DesignSystemProvider>
           <SmoothScrolling>
