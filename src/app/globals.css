@@ -1,5 +1,35 @@
 @import "tailwindcss";
 
+/* ══════════════════════════════════════════════════
+   BOSCH DISPLAY TYPOGRAPHY SYSTEM
+   ══════════════════════════════════════════════════ */
+@font-face {
+  font-family: 'Bosch Display';
+  src: url('/fonts/BoschDisplay-Regular.woff2') format('woff2'),
+       url('/fonts/BoschDisplay-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bosch Display';
+  src: url('/fonts/BoschDisplay-Italic.woff2') format('woff2'),
+       url('/fonts/BoschDisplay-Italic.woff') format('woff');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bosch Display';
+  src: url('/fonts/BoschDisplay-Bold.woff2') format('woff2'),
+       url('/fonts/BoschDisplay-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --neo-bg: #FFFDF5;
   --neo-fg: #000000;
@@ -118,4 +148,185 @@ h6 {
 
 .rotate-y-180 {
   transform: rotateY(180deg);
+}
+
+/* ══════════════════════════════════════════════════
+   LUXURY DESIGN SYSTEM THEME (lxdesign.md)
+   ══════════════════════════════════════════════════ */
+.luxury-mode {
+  --neo-bg: #F9F8F6;
+  --neo-fg: #1A1A1A;
+  --neo-accent: #D4AF37;
+  --neo-secondary: #EBE5DE;
+  --neo-muted: #6C6863;
+  --neo-white: #FFFFFF;
+
+  --font-space: 'Bosch Display', var(--font-playfair), serif;
+  --font-playfair: 'Bosch Display', serif;
+  --font-inter: 'Bosch Display', sans-serif;
+}
+
+/* Typography base transition in luxury mode */
+body.luxury-mode {
+  font-family: 'Bosch Display', var(--font-inter), sans-serif;
+  background-color: var(--neo-bg);
+  color: var(--neo-fg);
+  transition: background-color 0.70s ease-out, color 0.70s ease-out;
+}
+
+.luxury-mode h1,
+.luxury-mode h2,
+.luxury-mode h3,
+.luxury-mode h4,
+.luxury-mode h5,
+.luxury-mode h6 {
+  text-transform: none;
+  font-family: 'Bosch Display', var(--font-playfair), serif;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+/* Global button morph overrides for luxury elegance */
+.luxury-mode .neo-btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  border-width: 1px;
+  border-color: #1A1A1A;
+  border-radius: 0px;
+  background-color: #1A1A1A;
+  color: #FFFFFF;
+  font-weight: 500;
+  font-family: var(--font-inter), sans-serif;
+  letter-spacing: 0.20em;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  transform: none !important;
+  transition: all 0.50s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.luxury-mode .neo-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #D4AF37;
+  transform: translateX(-100%);
+  transition: transform 0.50s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: -1;
+}
+
+.luxury-mode .neo-btn:hover {
+  color: #FFFFFF;
+  border-color: #D4AF37;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+.luxury-mode .neo-btn:hover::before {
+  transform: translateX(0);
+}
+
+.luxury-mode .neo-btn:active {
+  transform: translateY(1px) !important;
+}
+
+.luxury-mode .neo-btn-secondary {
+  border-width: 1px;
+  border-color: #1A1A1A;
+  border-radius: 0px;
+  background-color: transparent;
+  color: #1A1A1A;
+  font-weight: 500;
+  font-family: var(--font-inter), sans-serif;
+  letter-spacing: 0.20em;
+  box-shadow: none;
+  transform: none !important;
+  transition: all 0.50s ease-out;
+}
+
+.luxury-mode .neo-btn-secondary:hover {
+  background-color: #1A1A1A;
+  color: #FFFFFF;
+  border-color: #1A1A1A;
+}
+
+.luxury-mode .neo-btn-secondary:active {
+  transform: translateY(1px) !important;
+}
+
+/* Global card morph overrides for luxury alignment */
+.luxury-mode .neo-card {
+  border-width: 0px;
+  border-top-width: 1px;
+  border-color: rgba(26, 26, 26, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  background-color: transparent;
+  border-radius: 0px !important;
+  transform: none !important;
+}
+
+.luxury-mode .neo-card-hover:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  background-color: rgba(249, 248, 246, 0.5);
+}
+
+/* Drop caps and text vertical decoration (lxdesign.md signature) */
+.luxury-mode .drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-playfair), serif;
+  font-size: 5rem;
+  line-height: 0.8;
+  margin-right: 0.75rem;
+  font-weight: 400;
+  color: #D4AF37;
+}
+
+.text-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Grayscale image transitions for luxury (lxdesign.md) */
+.luxury-mode img {
+  filter: grayscale(100%);
+  transition: filter 1.50s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1.50s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.luxury-mode *:hover > img,
+.luxury-mode .group:hover img,
+.luxury-mode [data-hover-group="true"]:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.04);
+}
+
+/* Grid & Dots removal in luxury */
+.luxury-mode .bg-neo-grid,
+.luxury-mode .bg-neo-dots {
+  background-image: none !important;
+}
+
+/* ══════════════════════════════════════════════════
+   INFINITE MARQUEE ANIMATION SYSTEM
+   ══════════════════════════════════════════════════ */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
 }

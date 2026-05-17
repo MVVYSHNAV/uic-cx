@@ -44,6 +44,12 @@ export interface HeroData {
   trustBadges: string[];
   videoLabel: string;
   videoYear: string;
+  marqueeLuxury?: string[];
+  marqueeBrutalist?: string[];
+  cardLuxuryTitle?: string;
+  cardLuxurySub?: string;
+  cardBrutalistTitle?: string[];
+  cardBrutalistPoints?: string[];
 }
 
 // ── Services ──
