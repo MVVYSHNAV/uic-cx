@@ -57,7 +57,7 @@ export default function ServicesSection() {
 
         <div className="grid grid-cols-1 gap-4 md:gap-8">
           {services.map((service, index) => {
-            const isNfc = service === "NFC Business Cards";
+            const slug = service.toLowerCase().replace(/\s+/g, '-');
             const cardClass = `service-item group neo-card ${bgColors[index]} border-4 border-black p-4 md:p-8 cursor-pointer neo-card-hover flex flex-row justify-between items-center gap-4 md:gap-6`;
             
             const cardInner = (
@@ -77,25 +77,14 @@ export default function ServicesSection() {
               </>
             );
 
-            if (isNfc) {
-              return (
-                <Link 
-                  href="/nfc" 
-                  key={index} 
-                  className={`${cardClass} no-underline block`}
-                >
-                  {cardInner}
-                </Link>
-              );
-            }
-
             return (
-              <div 
+              <Link 
+                href={`/services/${slug}`} 
                 key={index} 
-                className={cardClass}
+                className={`${cardClass} no-underline block`}
               >
                 {cardInner}
-              </div>
+              </Link>
             );
           })}
         </div>
