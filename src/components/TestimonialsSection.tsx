@@ -28,7 +28,7 @@ export default function TestimonialsSection() {
       gsap.from(".testimonial-card", {
         scrollTrigger: {
           trigger: container.current,
-          start: "top 70%",
+          start: "top 85%",
         },
         y: 80,
         opacity: 0,
@@ -36,6 +36,7 @@ export default function TestimonialsSection() {
         duration: 0.6,
         stagger: 0.2,
         ease: "back.out(1.2)",
+        clearProps: "all"
       });
     }, container);
     return () => ctx.revert();
