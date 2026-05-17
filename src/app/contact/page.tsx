@@ -19,7 +19,7 @@ export default function ContactPage() {
   ];
   
   const [selectedScopes, setSelectedScopes] = useState<string[]>(["Portfolio Websites"]);
-  const [budget, setBudget] = useState(250000);
+  const [budget, setBudget] = useState(150000);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [brief, setBrief] = useState("");
@@ -29,21 +29,21 @@ export default function ContactPage() {
   const [terminalLogs, setTerminalLogs] = useState<string[]>([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Dynamic budget recommendations (Indian Rupee business context)
+  // Dynamic budget recommendations (Calibrated for ₹15,000 to ₹10,00,000 range)
   const getBudgetTier = (val: number) => {
-    if (val < 100000) {
+    if (val < 50000) {
       return {
         label: "Essential Core Platform",
-        recommendation: "Recommended for boutique portfolios, rapid dynamic profiles, and premium physical NFC card bridge portals.",
+        recommendation: "Recommended for boutique portfolios, rapid dynamic profiles, and simple physical NFC card bridge portals.",
         timeline: "2-3 weeks"
       };
-    } else if (val >= 100000 && val < 300000) {
+    } else if (val >= 50000 && val < 200000) {
       return {
         label: "Strategic Authority Studio",
         recommendation: "Highly recommended for headless CMS integrations, organic search silos, and heavy animation weight scroll physics.",
         timeline: "4-6 weeks"
       };
-    } else if (val >= 300000 && val < 800000) {
+    } else if (val >= 200000 && val < 500000) {
       return {
         label: "Custom SaaS Control Engine",
         recommendation: "Optimized for custom database structures, internal admin dash panels, and secure corporate API endpoints.",
@@ -211,9 +211,9 @@ export default function ContactPage() {
                   </div>
                   <input 
                     type="range" 
-                    min="30000" 
+                    min="15000" 
                     max="1000000" 
-                    step="10000"
+                    step="5000"
                     value={budget}
                     onChange={(e) => setBudget(Number(e.target.value))}
                     className="w-full accent-black h-2 bg-neo-bg rounded-lg cursor-pointer"
