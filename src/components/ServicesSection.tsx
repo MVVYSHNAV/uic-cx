@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -54,25 +55,36 @@ export default function ServicesSection() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:gap-8">
-          {services.map((service, index) => (
-            <div 
-              key={index} 
-              className={`service-item group neo-card ${bgColors[index]} border-4 border-black p-4 md:p-8 cursor-pointer neo-card-hover flex flex-row justify-between items-center gap-4 md:gap-6`}
-            >
-              <div className="flex flex-row items-center gap-3 md:gap-12 min-w-0">
-                <span className="border-4 border-black bg-neo-white px-3 py-1 md:px-4 md:py-2 font-black text-base md:text-2xl shadow-neo-sm -rotate-3 group-hover:rotate-0 transition-transform shrink-0">
-                  {(index + 1).toString().padStart(2, '0')}
-                </span>
-                <h3 className="text-xl sm:text-2xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter text-black break-words min-w-0">
-                  {service}
-                </h3>
+          {services.map((service, index) => {
+            const cardContent = (
+              <div 
+                className={`service-item group neo-card ${bgColors[index]} border-4 border-black p-4 md:p-8 cursor-pointer neo-card-hover flex flex-row justify-between items-center gap-4 md:gap-6 h-full`}
+              >
+                <div className="flex flex-row items-center gap-3 md:gap-12 min-w-0">
+                  <span className="border-4 border-black bg-neo-white px-3 py-1 md:px-4 md:py-2 font-black text-base md:text-2xl shadow-neo-sm -rotate-3 group-hover:rotate-0 transition-transform shrink-0">
+                    {(index + 1).toString().padStart(2, '0')}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter text-black break-words min-w-0">
+                    {service}
+                  </h3>
+                </div>
+                
+                <div className="flex items-center justify-center w-10 h-10 md:w-16 md:h-16 border-4 border-black bg-neo-white shadow-neo-sm group-hover:translate-x-2 group-hover:shadow-neo-md transition-all shrink-0">
+                  <ArrowRight className="w-5 h-5 md:w-8 md:h-8 stroke-[4px]" />
+                </div>
               </div>
-              
-              <div className="flex items-center justify-center w-10 h-10 md:w-16 md:h-16 border-4 border-black bg-neo-white shadow-neo-sm group-hover:translate-x-2 group-hover:shadow-neo-md transition-all shrink-0">
-                <ArrowRight className="w-5 h-5 md:w-8 md:h-8 stroke-[4px]" />
-              </div>
-            </div>
-          ))}
+            );
+
+            if (service === "NFC Business Cards") {
+              return (
+                <Link href="/nfc" key={index} className="block no-underline">
+                  {cardContent}
+                </Link>
+              );
+            }
+
+            return <div key={index}>{cardContent}</div>;
+          })}
         </div>
       </div>
     </section>
