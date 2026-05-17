@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 /* ══════════════════════════════════════════════════
-   BOSCH DISPLAY TYPOGRAPHY SYSTEM
+   BOSCH DISPLAY TYPOGRAPHY SYSTEM try
    ══════════════════════════════════════════════════ */
 @font-face {
   font-family: 'Bosch Display';
   src: url('/fonts/BoschDisplay-Regular.woff2') format('woff2'),
-       url('/fonts/BoschDisplay-Regular.woff') format('woff');
+    url('/fonts/BoschDisplay-Regular.woff') format('woff');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -15,7 +15,7 @@
 @font-face {
   font-family: 'Bosch Display';
   src: url('/fonts/BoschDisplay-Italic.woff2') format('woff2'),
-       url('/fonts/BoschDisplay-Italic.woff') format('woff');
+    url('/fonts/BoschDisplay-Italic.woff') format('woff');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -24,7 +24,7 @@
 @font-face {
   font-family: 'Bosch Display';
   src: url('/fonts/BoschDisplay-Bold.woff2') format('woff2'),
-       url('/fonts/BoschDisplay-Bold.woff') format('woff');
+    url('/fonts/BoschDisplay-Bold.woff') format('woff');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -199,7 +199,7 @@ body.luxury-mode {
   font-weight: 500;
   font-family: var(--font-inter), sans-serif;
   letter-spacing: 0.20em;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
   transform: none !important;
   transition: all 0.50s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
@@ -220,7 +220,7 @@ body.luxury-mode {
 .luxury-mode .neo-btn:hover {
   color: #FFFFFF;
   border-color: #D4AF37;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 .luxury-mode .neo-btn:hover::before {
@@ -294,7 +294,7 @@ body.luxury-mode {
   transition: filter 1.50s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1.50s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.luxury-mode *:hover > img,
+.luxury-mode *:hover>img,
 .luxury-mode .group:hover img,
 .luxury-mode [data-hover-group="true"]:hover img {
   filter: grayscale(0%);
@@ -314,6 +314,7 @@ body.luxury-mode {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
