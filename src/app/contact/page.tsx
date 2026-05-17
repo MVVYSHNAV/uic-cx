@@ -19,7 +19,7 @@ export default function ContactPage() {
   ];
   
   const [selectedScopes, setSelectedScopes] = useState<string[]>(["Portfolio Websites"]);
-  const [budget, setBudget] = useState(7500);
+  const [budget, setBudget] = useState(250000);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [brief, setBrief] = useState("");
@@ -29,21 +29,21 @@ export default function ContactPage() {
   const [terminalLogs, setTerminalLogs] = useState<string[]>([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Dynamic budget recommendations
+  // Dynamic budget recommendations (Indian Rupee business context)
   const getBudgetTier = (val: number) => {
-    if (val < 5000) {
+    if (val < 100000) {
       return {
         label: "Essential Core Platform",
-        recommendation: "Recommended for boutique portfolios, rapid dynamic profiles, and simple physical NFC bridge portals.",
+        recommendation: "Recommended for boutique portfolios, rapid dynamic profiles, and premium physical NFC card bridge portals.",
         timeline: "2-3 weeks"
       };
-    } else if (val >= 5000 && val < 12000) {
+    } else if (val >= 100000 && val < 300000) {
       return {
         label: "Strategic Authority Studio",
         recommendation: "Highly recommended for headless CMS integrations, organic search silos, and heavy animation weight scroll physics.",
         timeline: "4-6 weeks"
       };
-    } else if (val >= 12000 && val < 25000) {
+    } else if (val >= 300000 && val < 800000) {
       return {
         label: "Custom SaaS Control Engine",
         recommendation: "Optimized for custom database structures, internal admin dash panels, and secure corporate API endpoints.",
@@ -115,9 +115,9 @@ export default function ContactPage() {
           <span className="inline-block border-4 border-black bg-neo-accent px-4 py-2 font-black uppercase tracking-widest text-xs md:text-sm -rotate-2 shadow-neo-sm mb-6 text-white">
             COMMISSION PROTOCOL ACTIVE
           </span>
-          <h1 className="text-[clamp(2.3rem,8vw,7rem)] font-black uppercase leading-[0.85] tracking-tighter text-black">
+          <h1 className="text-[clamp(1.8rem,7vw,5.5rem)] font-black uppercase leading-[0.9] tracking-tighter text-black">
             Initiate Studio<br />
-            <span className="text-neo-white text-stroke-2 relative inline-block rotate-1 bg-black px-6 py-2 shadow-neo-md my-2">
+            <span className="text-neo-white text-stroke-2 relative inline-block rotate-1 bg-black px-3 sm:px-6 py-2 shadow-neo-md my-2 max-w-full break-words">
               Transmission
             </span>
           </h1>
@@ -207,13 +207,13 @@ export default function ContactPage() {
                 <div className="space-y-4 mb-6">
                   <div className="flex justify-between font-black text-sm uppercase">
                     <span>Target Budget Cap</span>
-                    <span className="text-neo-accent border-2 border-black bg-neo-bg px-2 py-0.5">${budget.toLocaleString()} USD</span>
+                    <span className="text-neo-accent border-2 border-black bg-neo-bg px-2 py-0.5">₹{budget.toLocaleString('en-IN')} INR</span>
                   </div>
                   <input 
                     type="range" 
-                    min="3000" 
-                    max="50000" 
-                    step="1000"
+                    min="30000" 
+                    max="1000000" 
+                    step="10000"
                     value={budget}
                     onChange={(e) => setBudget(Number(e.target.value))}
                     className="w-full accent-black h-2 bg-neo-bg rounded-lg cursor-pointer"
