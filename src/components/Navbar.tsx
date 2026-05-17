@@ -50,7 +50,7 @@ export default function Navbar() {
             <Link href="/#work" className="border-4 border-transparent hover:border-black hover:bg-neo-accent hover:shadow-neo-sm px-3 py-2 transition-all duration-100">Work</Link>
             <Link href="/#services" className="border-4 border-transparent hover:border-black hover:bg-neo-accent hover:shadow-neo-sm px-3 py-2 transition-all duration-100">Services</Link>
             <Link href="/#process" className="border-4 border-transparent hover:border-black hover:bg-neo-accent hover:shadow-neo-sm px-3 py-2 transition-all duration-100">Process</Link>
-            <Link href="/#about" className="border-4 border-transparent hover:border-black hover:bg-neo-accent hover:shadow-neo-sm px-3 py-2 transition-all duration-100">About</Link>
+            <Link href="/about" className="border-4 border-transparent hover:border-black hover:bg-neo-accent hover:shadow-neo-sm px-3 py-2 transition-all duration-100">About</Link>
           </nav>
           
           <Link href="/contact" className="hidden md:inline-block neo-btn px-6 py-3 text-sm">
@@ -100,7 +100,7 @@ export default function Navbar() {
               Process
             </Link>
             <Link 
-              href="/#about" 
+              href="/about" 
               onClick={() => setMenuOpen(false)}
               className="text-4xl font-black uppercase tracking-tighter border-4 border-black bg-neo-muted py-3 px-6 shadow-neo-md hover:bg-neo-accent hover:-translate-y-1 transition-all duration-150 -rotate-1"
             >

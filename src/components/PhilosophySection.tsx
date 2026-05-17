@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Star } from "lucide-react";
+import Link from "next/link";
+import { Star, ArrowRight } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,9 +52,15 @@ export default function PhilosophySection() {
         
         <div className="col-span-1 md:col-span-12 lg:col-span-8 lg:col-start-5 mt-12 md:mt-20 philosophy-block">
           <div className="border-4 border-black bg-neo-muted p-8 md:p-12 shadow-neo-lg rotate-1">
-            <p className="font-bold uppercase tracking-widest text-lg md:text-2xl leading-relaxed text-black">
+            <p className="font-bold uppercase tracking-widest text-lg md:text-2xl leading-relaxed text-black mb-8">
               We architect premium digital ecosystems that communicate confidence and innovation. From web platforms to NFC-powered Smart Identity Experiences, every interaction is calculated and undeniable.
             </p>
+            <div className="flex justify-start">
+              <Link href="/about" className="neo-btn px-6 py-3 text-sm flex items-center gap-3">
+                Know More
+                <ArrowRight className="w-4 h-4 stroke-[3px]" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>
