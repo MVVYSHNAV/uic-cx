@@ -12,7 +12,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "UIC — Unique Identity Creation",
-  description: "A neo-brutalist digital identity architecture studio.",
+  description: "A neo-brutalist digital identity architecture craft.",
 };
 
 export default function RootLayout({

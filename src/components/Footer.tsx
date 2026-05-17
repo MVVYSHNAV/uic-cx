@@ -11,7 +11,7 @@ export default function Footer() {
           </h2>
           <div className="border-4 border-black bg-neo-white p-6 shadow-neo-sm rotate-1 max-w-sm">
             <p className="font-bold uppercase tracking-widest text-sm leading-relaxed text-black">
-              A digital identity architecture studio. Strategy, motion, and engineering for modern brands.
+              A digital identity architecture craft. Strategy, motion, and engineering for modern brands.
             </p>
           </div>
         </div>
@@ -32,8 +32,8 @@ export default function Footer() {
             <li>Digital Native</li>
             <li>Global Reach</li>
             <li className="mt-4">
-              <Link href="mailto:hello@uic.studio" className="neo-btn-secondary px-4 py-2 text-xs md:text-sm inline-block">
-                HELLO@UIC.STUDIO
+              <Link href="mailto:hello@uic.craft" className="neo-btn-secondary px-4 py-2 text-xs md:text-sm inline-block">
+                HELLO@UIC.CRAFT
               </Link>
             </li>
           </ul>

@@ -41,7 +41,7 @@ export default function HeroSection() {
       <div className="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
         <div className="col-span-1 lg:col-span-9">
           <div className="inline-block border-4 border-black bg-neo-muted px-4 py-2 mb-8 hero-text -rotate-2 shadow-neo-sm">
-            <span className="font-black uppercase tracking-widest text-sm md:text-base">Digital Identity Studio</span>
+            <span className="font-black uppercase tracking-widest text-sm md:text-base">Digital Identity Craft</span>
           </div>
           
           <h1 className="text-[clamp(2.5rem,10vw,8rem)] leading-[0.85] font-black tracking-tighter uppercase text-black">
@@ -55,7 +55,7 @@ export default function HeroSection() {
         
         <div className="col-span-1 lg:col-span-12 mt-8 md:mt-12 flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
           <p className="max-w-lg font-bold uppercase tracking-widest text-base md:text-xl leading-relaxed hero-text bg-neo-white border-4 border-black p-6 shadow-neo-md -rotate-1">
-            Strategy, motion, and engineering for modern brands. A high-end brutalist architecture studio for the digital age.
+            Strategy, motion, and engineering for modern brands. A high-end brutalist architecture craft for the digital age.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-6 hero-text w-full sm:w-auto mt-4 md:mt-0">

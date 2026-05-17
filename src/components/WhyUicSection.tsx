@@ -38,7 +38,7 @@ export default function WhyUicSection() {
           <div className="border-4 border-black bg-neo-white p-8 md:p-12 shadow-neo-lg rotate-1 relative z-10">
             <h2 className="text-[clamp(2.5rem,8vw,5rem)] font-black uppercase leading-none tracking-tighter text-black">
               A Digital Identity<br />
-              Architecture Studio.
+              Architecture Craft.
             </h2>
           </div>
         </div>

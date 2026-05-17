@@ -39,7 +39,7 @@ export default function ContactPage() {
       };
     } else if (val >= 50000 && val < 200000) {
       return {
-        label: "Strategic Authority Studio",
+        label: "Strategic Authority Craft",
         recommendation: "Highly recommended for headless CMS integrations, organic search silos, and heavy animation weight scroll physics.",
         timeline: "4-6 weeks"
       };
@@ -80,7 +80,7 @@ export default function ContactPage() {
     }
     
     setIsSubmitting(true);
-    setTerminalLogs(["INITIATING CRYPTOGRAPHIC HANDSHAKE...", "LOCATING UIC STUDIO CORE NODE..."]);
+    setTerminalLogs(["INITIATING CRYPTOGRAPHIC HANDSHAKE...", "LOCATING UIC CRAFT CORE NODE..."]);
 
     const timers = [
       setTimeout(() => setTerminalLogs(prev => [...prev, "RESOLVING DNS HIERARCHY... ESTABLISHED"]), 400),
@@ -107,7 +107,7 @@ export default function ContactPage() {
           className="inline-flex items-center gap-3 neo-btn-secondary py-3 px-6 mb-12 -rotate-1 text-sm"
         >
           <ArrowLeft className="w-5 h-5 stroke-[3px]" />
-          Back to Architecture Studio
+          Back to Architecture Craft
         </Link>
 
         {/* Title */}
@@ -116,7 +116,7 @@ export default function ContactPage() {
             COMMISSION PROTOCOL ACTIVE
           </span>
           <h1 className="text-[clamp(1.8rem,7vw,5.5rem)] font-black uppercase leading-[0.9] tracking-tighter text-black">
-            Initiate Studio<br />
+            Initiate Craft<br />
             <span className="text-neo-white text-stroke-2 relative inline-block rotate-1 bg-black px-3 sm:px-6 py-2 shadow-neo-md my-2 max-w-full break-words">
               Transmission
             </span>
@@ -155,7 +155,7 @@ export default function ContactPage() {
             </div>
 
             <Link href="/" className="neo-btn inline-block py-4 px-8 text-sm">
-              Return to Studio Core
+              Return to Craft Core
             </Link>
           </div>
         ) : (

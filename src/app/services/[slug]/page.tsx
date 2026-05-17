@@ -216,7 +216,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
           className="inline-flex items-center gap-3 neo-btn-secondary py-3 px-6 mb-12 -rotate-1 text-sm"
         >
           <ArrowLeft className="w-5 h-5 stroke-[3px]" />
-          Back to Architecture Studio
+          Back to Architecture Craft
         </Link>
 
         {/* Hero Title */}
@@ -648,7 +648,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
 
                       <div className="flex justify-between items-end border-t-4 border-black/10 pt-3">
                         <div className="text-[8px] md:text-[10px] font-bold uppercase tracking-wider max-w-[70%]">
-                          CUSTOM LASER ENGRAVED BY UIC STUDIOS
+                          CUSTOM LASER ENGRAVED BY UIC CRAFT
                         </div>
                         <span className="font-black text-sm md:text-base">04/09</span>
                       </div>
@@ -732,7 +732,7 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
             ) : (
               <div className="neo-card p-6 md:p-8 bg-neo-white rotate-1">
                 <h3 className="text-lg md:text-xl font-black uppercase tracking-widest mb-4">
-                  Studio Principles
+                  Craft Principles
                 </h3>
                 <p className="text-sm font-bold uppercase leading-relaxed text-black/75 mb-6">
                   {details.desc}
@@ -769,10 +769,10 @@ export default function ServiceDetailPage({ params }: { params: Promise<{ slug: 
             </div>
 
             {/* Final Action */}
-            <button className="w-full neo-btn py-6 md:py-8 text-lg md:text-2xl flex items-center justify-center gap-4 group rotate-1">
+            <Link href="/contact" className="w-full neo-btn py-6 md:py-8 text-lg md:text-2xl flex items-center justify-center gap-4 group rotate-1">
               Initiate Commission
               <ArrowRight className="w-6 h-6 md:w-8 md:h-8 stroke-[4px] group-hover:translate-x-2 transition-transform" />
-            </button>
+            </Link>
 
           </div>
 
