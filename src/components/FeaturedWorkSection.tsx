@@ -59,7 +59,7 @@ export default function FeaturedWorkSection() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () => `+=${getScrollAmount() * 1.5}`,
+          end: () => `+=${getScrollAmount() * 2}`,
           scrub: 1.5,
           pin: true,
           anticipatePin: 1,
@@ -149,7 +149,7 @@ export default function FeaturedWorkSection() {
             forcing wrapper.scrollWidth to account for this extra space. This solves the issue
             where the final element is cut off at the edge of the screen.
           */}
-          <div className="w-[4vw] md:w-[12vw] shrink-0 opacity-0 pointer-events-none" aria-hidden="true" />
+          <div className="w-[20vw] md:w-[25vw] shrink-0 opacity-0 pointer-events-none" aria-hidden="true" />
         </div>
       </section>
     </div>
