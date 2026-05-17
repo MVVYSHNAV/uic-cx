@@ -44,7 +44,7 @@ export default function HeroSection() {
             <span className="font-black uppercase tracking-widest text-sm md:text-base">Digital Identity Studio</span>
           </div>
           
-          <h1 className="text-[clamp(4rem,8vw,8rem)] leading-[0.85] font-black tracking-tighter uppercase text-black">
+          <h1 className="text-[clamp(2.5rem,10vw,8rem)] leading-[0.85] font-black tracking-tighter uppercase text-black">
             <span className="block hero-text">We Build</span>
             <span className="block hero-text text-neo-white text-stroke-2 relative inline-block rotate-1 my-2 bg-neo-accent border-4 border-black px-4 shadow-neo-md">
               Digital

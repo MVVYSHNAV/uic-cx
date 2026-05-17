@@ -57,12 +57,20 @@ body {
   @apply font-bold text-sm uppercase tracking-widest border-4 border-black px-8 py-4 bg-neo-accent text-black shadow-neo-sm transition-all duration-100;
 }
 
+.neo-btn:hover {
+  @apply -translate-x-[2px] -translate-y-[2px] shadow-neo-md;
+}
+
 .neo-btn:active {
   @apply translate-x-[4px] translate-y-[4px] shadow-none;
 }
 
 .neo-btn-secondary {
   @apply font-bold text-sm uppercase tracking-widest border-4 border-black px-8 py-4 bg-neo-secondary text-black shadow-neo-sm transition-all duration-100;
+}
+
+.neo-btn-secondary:hover {
+  @apply -translate-x-[2px] -translate-y-[2px] shadow-neo-md;
 }
 
 .neo-btn-secondary:active {

@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 gsap.registerPlugin(ScrollTrigger);
 
 const services = [
-  "Identity Systems",
+  "Smart Identity Experiences",
   "Website Engineering",
   "Motion Experiences",
   "CMS Platforms",
@@ -40,8 +40,8 @@ export default function ServicesSection() {
   return (
     <section ref={container} id="services" className="py-24 md:py-32 px-4 md:px-8 bg-neo-bg border-b-8 border-black">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 gap-8">
-          <h2 className="text-[clamp(4rem,7vw,7rem)] font-black uppercase leading-none tracking-tighter text-stroke-2">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-24 gap-6 md:gap-8">
+          <h2 className="text-[clamp(2.5rem,10vw,7rem)] font-black uppercase leading-none tracking-tighter text-stroke-2">
             Services
           </h2>
           <div className="border-4 border-black bg-neo-white p-4 shadow-neo-sm rotate-1">

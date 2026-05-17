@@ -47,9 +47,9 @@ export default function CtaSection() {
           <span className="font-black uppercase tracking-widest text-lg">Ready?</span>
         </div>
         
-        <h2 className="text-[clamp(3.5rem,8vw,8rem)] font-black uppercase leading-[0.85] tracking-tighter mb-16 cta-text text-stroke-2">
+        <h2 className="text-[clamp(2.5rem,10vw,8rem)] font-black uppercase leading-[0.85] tracking-tighter mb-16 cta-text text-stroke-2">
           Crafting Identities.<br />
-          <span className="text-black text-stroke-0 block mt-4 border-4 border-black bg-neo-white px-8 shadow-neo-md -rotate-1">Defining Legacies.</span>
+          <span className="text-black text-stroke-0 block mt-4 border-4 border-black bg-neo-white px-4 md:px-8 shadow-neo-md -rotate-1">Defining Legacies.</span>
         </h2>
         
         <button className="cta-btn neo-btn flex items-center justify-center gap-4 text-xl md:text-3xl px-12 md:px-16 py-6 md:py-8 rotate-1">

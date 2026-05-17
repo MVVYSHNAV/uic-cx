@@ -39,7 +39,7 @@ export default function ProcessSection() {
   return (
     <section ref={container} id="process" className="py-24 md:py-32 px-4 md:px-8 bg-neo-muted border-b-8 border-black relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-[clamp(4rem,7vw,7rem)] font-black uppercase leading-none tracking-tighter mb-16 md:mb-24 text-stroke-2">
+        <h2 className="text-[clamp(2.5rem,10vw,7rem)] font-black uppercase leading-none tracking-tighter mb-12 md:mb-24 text-stroke-2">
           Methodology
         </h2>
 

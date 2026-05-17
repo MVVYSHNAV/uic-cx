@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="bg-neo-bg pt-24 pb-12 px-4 md:px-8 relative z-10 bg-neo-grid border-t-8 border-black">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-16 mb-24">
         <div className="col-span-1 md:col-span-2">
-          <h2 className="text-6xl md:text-8xl font-black uppercase tracking-tighter mb-8 border-4 border-black bg-neo-accent px-4 py-2 w-fit shadow-neo-sm -rotate-2">
+          <h2 className="text-[clamp(4rem,10vw,6rem)] md:text-8xl font-black uppercase tracking-tighter mb-8 border-4 border-black bg-neo-accent px-4 py-2 w-fit shadow-neo-sm -rotate-2">
             UIC<Star className="inline-block ml-2 w-12 h-12 fill-black" />
           </h2>
           <div className="border-4 border-black bg-neo-white p-6 shadow-neo-sm rotate-1 max-w-sm">
@@ -32,7 +32,7 @@ export default function Footer() {
             <li>Digital Native</li>
             <li>Global Reach</li>
             <li className="mt-4">
-              <Link href="mailto:hello@uic.studio" className="bg-neo-secondary border-4 border-black px-4 py-2 shadow-neo-sm hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all block w-fit">
+              <Link href="mailto:hello@uic.studio" className="neo-btn-secondary px-4 py-2 text-xs md:text-sm inline-block">
                 HELLO@UIC.STUDIO
               </Link>
             </li>

@@ -32,10 +32,10 @@ export default function Navbar() {
           <Link href="#process" className="border-4 border-transparent hover:border-black hover:bg-neo-accent hover:shadow-neo-sm px-3 py-2 transition-all duration-100">Process</Link>
           <Link href="#about" className="border-4 border-transparent hover:border-black hover:bg-neo-accent hover:shadow-neo-sm px-3 py-2 transition-all duration-100">About</Link>
         </nav>
-        <Link href="#contact" className="hidden md:inline-block font-bold text-sm uppercase tracking-widest border-4 border-black px-6 py-3 bg-neo-accent text-black shadow-neo-sm transition-all duration-100 hover:-translate-y-1 hover:shadow-neo-md active:translate-x-[4px] active:translate-y-[4px] active:shadow-none">
+        <Link href="#contact" className="hidden md:inline-block neo-btn px-6 py-3 text-sm">
           Contact
         </Link>
-        <button className="md:hidden border-4 border-black bg-neo-accent px-4 py-2 font-bold uppercase text-sm shadow-neo-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+        <button className="md:hidden neo-btn px-4 py-2 text-xs">
           Menu
         </button>
       </div>

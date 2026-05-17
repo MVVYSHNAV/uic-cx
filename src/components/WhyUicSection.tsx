@@ -36,7 +36,7 @@ export default function WhyUicSection() {
             <Star className="w-16 h-16 md:w-24 md:h-24 fill-neo-accent stroke-black stroke-[4px]" />
           </div>
           <div className="border-4 border-black bg-neo-white p-8 md:p-12 shadow-neo-lg rotate-1 relative z-10">
-            <h2 className="text-[clamp(3rem,5vw,5rem)] font-black uppercase leading-none tracking-tighter text-black">
+            <h2 className="text-[clamp(2.5rem,8vw,5rem)] font-black uppercase leading-none tracking-tighter text-black">
               A Digital Identity<br />
               Architecture Studio.
             </h2>
