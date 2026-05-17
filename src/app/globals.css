@@ -79,7 +79,7 @@ body {
 
 /* Cards */
 .neo-card {
-  @apply bg-neo-white border-4 border-black shadow-neo-md transition-all duration-200;
+  @apply border-4 border-black shadow-neo-md transition-all duration-200;
 }
 
 .neo-card-hover:hover {

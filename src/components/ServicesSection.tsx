@@ -28,13 +28,14 @@ export default function ServicesSection() {
       gsap.from(".service-item", {
         scrollTrigger: {
           trigger: container.current,
-          start: "top 75%",
+          start: "top 95%",
         },
         x: -50,
         opacity: 0,
         duration: 0.5,
         stagger: 0.1,
         ease: "power2.out",
+        clearProps: "all"
       });
     }, container);
     return () => ctx.revert();
@@ -56,10 +57,11 @@ export default function ServicesSection() {
 
         <div className="grid grid-cols-1 gap-4 md:gap-8">
           {services.map((service, index) => {
-            const cardContent = (
-              <div 
-                className={`service-item group neo-card ${bgColors[index]} border-4 border-black p-4 md:p-8 cursor-pointer neo-card-hover flex flex-row justify-between items-center gap-4 md:gap-6 h-full`}
-              >
+            const isNfc = service === "NFC Business Cards";
+            const cardClass = `service-item group neo-card ${bgColors[index]} border-4 border-black p-4 md:p-8 cursor-pointer neo-card-hover flex flex-row justify-between items-center gap-4 md:gap-6`;
+            
+            const cardInner = (
+              <>
                 <div className="flex flex-row items-center gap-3 md:gap-12 min-w-0">
                   <span className="border-4 border-black bg-neo-white px-3 py-1 md:px-4 md:py-2 font-black text-base md:text-2xl shadow-neo-sm -rotate-3 group-hover:rotate-0 transition-transform shrink-0">
                     {(index + 1).toString().padStart(2, '0')}
@@ -72,18 +74,29 @@ export default function ServicesSection() {
                 <div className="flex items-center justify-center w-10 h-10 md:w-16 md:h-16 border-4 border-black bg-neo-white shadow-neo-sm group-hover:translate-x-2 group-hover:shadow-neo-md transition-all shrink-0">
                   <ArrowRight className="w-5 h-5 md:w-8 md:h-8 stroke-[4px]" />
                 </div>
-              </div>
+              </>
             );
 
-            if (service === "NFC Business Cards") {
+            if (isNfc) {
               return (
-                <Link href="/nfc" key={index} className="block no-underline">
-                  {cardContent}
+                <Link 
+                  href="/nfc" 
+                  key={index} 
+                  className={`${cardClass} no-underline block`}
+                >
+                  {cardInner}
                 </Link>
               );
             }
 
-            return <div key={index}>{cardContent}</div>;
+            return (
+              <div 
+                key={index} 
+                className={cardClass}
+              >
+                {cardInner}
+              </div>
+            );
           })}
         </div>
       </div>

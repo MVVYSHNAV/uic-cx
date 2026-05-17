@@ -49,7 +49,7 @@ export default function TestimonialsSection() {
       
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
         {testimonials.map((item, index) => (
-          <div key={index} className={`testimonial-card relative neo-card p-8 md:p-12 hover:-translate-y-2 transition-transform ${index === 0 ? '-rotate-1' : 'rotate-2 mt-0 md:mt-12'}`}>
+          <div key={index} className={`testimonial-card relative neo-card bg-neo-white p-8 md:p-12 hover:-translate-y-2 transition-transform ${index === 0 ? '-rotate-1' : 'rotate-2 mt-0 md:mt-12'}`}>
             {/* Quote badge */}
             <div className="absolute -top-6 -left-6 border-4 border-black bg-neo-secondary w-12 h-12 flex items-center justify-center shadow-neo-sm rotate-12">
               <span className="font-black text-3xl">"</span>
