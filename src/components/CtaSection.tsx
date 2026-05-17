@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
@@ -52,10 +53,10 @@ export default function CtaSection() {
           <span className="text-black text-stroke-0 block mt-4 border-4 border-black bg-neo-white px-4 md:px-8 shadow-neo-md -rotate-1">Defining Legacies.</span>
         </h2>
         
-        <button className="cta-btn neo-btn flex items-center justify-center gap-4 text-xl md:text-3xl px-12 md:px-16 py-6 md:py-8 rotate-1">
+        <Link href="/contact" className="cta-btn neo-btn flex items-center justify-center gap-4 text-xl md:text-3xl px-12 md:px-16 py-6 md:py-8 rotate-1">
           Start Your Project
           <ArrowRight className="w-8 h-8 md:w-12 md:h-12 stroke-[4px]" />
-        </button>
+        </Link>
       </div>
     </section>
   );
